@@ -57,7 +57,7 @@ ok_input:
         .balign 128
         .global qwerty_table
 qwerty_table:
-        .asciz  "0123456789QWERTYUIOPASDFGHJKL_ZXCVBNM "
-        .asciz  "0123456789qwertyuiopasdfghjkl_zxcvbnm "
+        .asciz  "1234567890QWERTYUIOPASDFGHJKL_ZXCVBNM "
+        .asciz  "1234567890qwertyuiopasdfghjkl_zxcvbnm "
         .ascii  " []_{}!\"#$%&'()*+,-./:;<=>?@\\^`|~\n    \0"
         .balign 8

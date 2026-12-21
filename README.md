@@ -6,11 +6,11 @@ A standalone [Fenestra](https://github.com/WonderLantern/Fenestra) `.wlm` module
 
 | Option (menu **QWERTY Keyboard**) | Full-Text Keyboards (Image Comment, Copyright, Picture Control, Wi-Fi/FTP, IPTC) & Storage Folder | Symbols Page & `Aa&` Button | Restricted Keyboards (File Naming, IPv6 Hex, IPv4) |
 | :--- | :--- | :--- | :--- |
-| `QWERTY` *(default)* | Uppercase & lowercase **QWERTY**, `_` at Row 2 Col 9, `ZXCVBNM` on Row 3 | 100% Stock | 100% Stock (mode-gated) |
+| `QWERTY` *(default)* | Uppercase & lowercase **QWERTY**, `1–9, 0` on Row 0, `_` at Row 2 Col 9, `ZXCVBNM` on Row 3 | 100% Stock | 100% Stock (mode-gated) |
 | `Stock (ABCD)` | 100% Stock (`0–9 A–Z`) — all 4 hooks restored | 100% Stock | 100% Stock |
 
 ```text
-Row 0:  0  1  2  3  4  5  6  7  8  9
+Row 0:  1  2  3  4  5  6  7  8  9  0
 Row 1:  Q  W  E  R  T  Y  U  I  O  P     (q w e r t y u i o p)
 Row 2:  A  S  D  F  G  H  J  K  L  _     (a s d f g h j k l _)
 Row 3:  Z  X  C  V  B  N  M [ ] [Aa&]    (z x c v b n m [ ] [Aa&])
@@ -23,8 +23,8 @@ Row 3:  Z  X  C  V  B  N  M [ ] [Aa&]    (z x c v b n m [ ] [Aa&])
 
 ## Features
 
-- **Uppercase & lowercase QWERTY without UI geometry changes:** Converts both letter pages from `A–Z` / `a–z` to `QWERTY`, moving `_` up to Row 2 Col 9 (right of `L`/`l`) so `Z X C V B N M` aligns naturally next to Space and `Aa&` with zero button-box, font, or hit-test geometry changes.
-- **Digits, symbols, and `Aa&` untouched:** The `0–9` row, the entire symbols page, and the `Aa&` button's position, label, D-pad navigation, `OK` handling, and touch hit-testing remain 100% stock.
+- **Uppercase & lowercase QWERTY without UI geometry changes:** Converts both letter pages from `A–Z` / `a–z` to `QWERTY`, places `0` at the right end of the number row (`1 2 3 4 5 6 7 8 9 0` like a physical keyboard), and moves `_` up to Row 2 Col 9 (right of `L`/`l`) so `Z X C V B N M` aligns naturally next to Space and `Aa&` with zero button-box, font, or hit-test geometry changes.
+- **Symbols and `Aa&` untouched:** The entire symbols page and the `Aa&` button's position, label, D-pad navigation, `OK` handling, and touch hit-testing remain 100% stock.
 - **Mode-gated for zero regressions:** Inspects `g_kbd.mode` (`0x0A0350D548`) at runtime so full-text keyboards (Modes `1`, `3`, `4`) and 5-character Storage Folder (Mode `2`) use QWERTY, while restricted prefix-sliced keyboards — **File Naming** (`0–9 A–Z` without `_`, Mode `0`), **IPv6 Hex** (`0–9 A–F`, Mode `5`), and **IPv4** (`0–9`, Mode `6`) — automatically fall back to the stock character table.
 - **Complete input coverage:** Covers every consumer of the keyboard character table (`0x42A2CAC2`) — key-label rendering (`0x4061DE70`), `OK`/Input character insertion (`0x4061E740`), and both touchscreen preview/commit branches (`0x4061F9B0`).
 - **Live toggle, clean restoration & coexistence:** Switch between `QWERTY` and `Stock (ABCD)` on-camera without rebooting; selection persists in `FENESTRA/zfkb.sel`. Selecting `Stock (ABCD)` or stopping the module restores all 4 stock instruction words and flushes instruction cache. Uses only 248 bytes inside DRAM page `0x412D4000..0x412D4FFF` and coexists cleanly with [zf-topscreen](https://github.com/QHXWL/zf-topscreen), [zf-battery](https://github.com/QHXWL/zf-battery), [zf-burst-precapture](https://github.com/QHXWL/zf-burst-precapture), [zf-crop](https://github.com/QHXWL/zf-crop), [zf-overheat](https://github.com/QHXWL/zf-overheat), and [zf-lumixVR](https://github.com/QHXWL/zf-lumixVR).

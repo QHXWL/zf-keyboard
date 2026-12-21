@@ -53,8 +53,8 @@ int main(void) {
     }
 
     /* Verify embedded 3x39 QWERTY table at +0x80 inside payload. */
-    const char *want_u = "0123456789QWERTYUIOPASDFGHJKL_ZXCVBNM ";
-    const char *want_l = "0123456789qwertyuiopasdfghjkl_zxcvbnm ";
+    const char *want_u = "1234567890QWERTYUIOPASDFGHJKL_ZXCVBNM ";
+    const char *want_l = "1234567890qwertyuiopasdfghjkl_zxcvbnm ";
     const char *want_s = " []_{}!\"#$%&'()*+,-./:;<=>?@\\^`|~\n    ";
     assert(memcmp(zf_kb_payload + 0x80, want_u, 39) == 0);
     assert(memcmp(zf_kb_payload + 0x80 + 39, want_l, 39) == 0);

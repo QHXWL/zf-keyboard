@@ -6,11 +6,11 @@
 
 | 选项（菜单 **QWERTY Keyboard**） | 完整文本键盘（图像注释、版权信息、优化校准、Wi-Fi/FTP、IPTC）与存储文件夹 | 符号页与 `Aa&` 键 | 受限键盘（文件命名、IPv6、IPv4） |
 | :--- | :--- | :--- | :--- |
-| `QWERTY` *（默认）* | 大小写均为 **QWERTY**，`_` 位于第 2 行第 9 列，`ZXCVBNM` 位于第 3 行 | 100% 原厂 | 100% 原厂（按模式自动隔离） |
+| `QWERTY` *（默认）* | 大小写均为 **QWERTY**，第 0 行为 `1–9, 0`，`_` 位于第 2 行第 9 列，`ZXCVBNM` 位于第 3 行 | 100% 原厂 | 100% 原厂（按模式自动隔离） |
 | `Stock (ABCD)` | 100% 原厂（`0–9 A–Z`）——自动恢复全部 4 条原厂指令 | 100% 原厂 | 100% 原厂 |
 
 ```text
-第 0 行:  0  1  2  3  4  5  6  7  8  9
+第 0 行:  1  2  3  4  5  6  7  8  9  0
 第 1 行:  Q  W  E  R  T  Y  U  I  O  P     (q w e r t y u i o p)
 第 2 行:  A  S  D  F  G  H  J  K  L  _     (a s d f g h j k l _)
 第 3 行:  Z  X  C  V  B  N  M [ ] [Aa&]    (z x c v b n m [ ] [Aa&])
@@ -22,8 +22,8 @@
 
 ## 功能特性
 
-- **零几何改动的大小写 QWERTY 布局：** 将大写与小写字母页从 `A–Z` / `a–z` 转换为 `QWERTY`，并将 `_` 上移至第 2 行第 9 列（`L`/`l` 右侧），使 `Z X C V B N M` 紧贴空格与 `Aa&` 键，不改动任何按键框坐标、字体或触屏命中区。
-- **完整保留数字行、符号页与 `Aa&` 键：** `0–9` 数字行、全部符号按键以及 `Aa&` 键的位置、标签、方向键移动、`OK` 切换与触屏交互均为 100% 原厂行为。
+- **零几何改动的大小写 QWERTY 布局：** 将大写与小写字母页从 `A–Z` / `a–z` 转换为 `QWERTY`，将数字 `0` 移至数字行最右侧（`1 2 3 4 5 6 7 8 9 0`，与实体键盘一致），并将 `_` 上移至第 2 行第 9 列（`L`/`l` 右侧），使 `Z X C V B N M` 紧贴空格与 `Aa&` 键，不改动任何按键框坐标、字体或触屏命中区。
+- **完整保留符号页与 `Aa&` 键：** 全部符号按键以及 `Aa&` 键的位置、标签、方向键移动、`OK` 切换与触屏交互均为 100% 原厂行为。
 - **按输入模式自动隔离，零回归：** 运行时读取 `g_kbd.mode`（`0x0A0350D548`），完整文本键盘（模式 `1`、`3`、`4`）和 5 字符存储文件夹（模式 `2`）启用 QWERTY，而前缀截断的受限键盘——**文件命名**（不含 `_` 的 `0–9 A–Z`，模式 `0`）、**IPv6 十六进制**（`0–9 A–F`，模式 `5`）与 **IPv4**（`0–9`，模式 `6`）——自动回退到原厂字符表。
 - **全路径覆盖：** 覆盖键盘字符表（`0x42A2CAC2`）在固件中的全部 4 处引用——按键文字渲染（`0x4061DE70`）、`OK`/输入上屏（`0x4061E740`）以及触屏预览/确认的两条分支（`0x4061F9B0`）。
 - **实时切换、干净恢复与模块共存：** 可在相机菜单中无需重启直接切换 `QWERTY` 与 `Stock (ABCD)`，选择保存在 `FENESTRA/zfkb.sel` 中。切回 `Stock (ABCD)` 或停止模块即恢复全部 4 条原厂指令并同步指令缓存。仅占用 DRAM 页 `0x412D4000..0x412D4FFF` 内的 248 字节，可与 [zf-topscreen](https://github.com/QHXWL/zf-topscreen)、[zf-battery](https://github.com/QHXWL/zf-battery)、[zf-burst-precapture](https://github.com/QHXWL/zf-burst-precapture)、[zf-crop](https://github.com/QHXWL/zf-crop)、[zf-overheat](https://github.com/QHXWL/zf-overheat) 及 [zf-lumixVR](https://github.com/QHXWL/zf-lumixVR) 干净共存。

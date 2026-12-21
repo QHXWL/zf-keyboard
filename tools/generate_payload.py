@@ -30,8 +30,8 @@ STOCK_SYM = b" []_{}!\"#$%&'()*+,-./:;<=>?@\\^`|~\n    \x00"
 STOCK_AA_VA = 0x42A2E795
 STOCK_AA = b"Aa&\x00"
 
-QWERTY_UPPER = b"0123456789QWERTYUIOPASDFGHJKL_ZXCVBNM \x00"
-QWERTY_LOWER = b"0123456789qwertyuiopasdfghjkl_zxcvbnm \x00"
+QWERTY_UPPER = b"1234567890QWERTYUIOPASDFGHJKL_ZXCVBNM \x00"
+QWERTY_LOWER = b"1234567890qwertyuiopasdfghjkl_zxcvbnm \x00"
 
 # (va, orig_word, op, entry_sym, desc)
 HOOKS = (

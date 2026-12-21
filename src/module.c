@@ -3,7 +3,7 @@
  * Converts the uppercase and lowercase on-screen keyboards from alphabetical (ABCD)
  * to QWERTY, moving '_' up to Row 2 Col 9 so the 7-letter bottom row (ZXCVBNM) fits
  * cleanly beside Space and the unchanged Aa& button:
- *   Row 0: 0 1 2 3 4 5 6 7 8 9
+ *   Row 0: 1 2 3 4 5 6 7 8 9 0
  *   Row 1: Q W E R T Y U I O P   /   q w e r t y u i o p
  *   Row 2: A S D F G H J K L _   /   a s d f g h j k l _
  *   Row 3: Z X C V B N M [ ] [Aa&]

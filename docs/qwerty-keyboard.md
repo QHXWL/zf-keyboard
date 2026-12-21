@@ -22,7 +22,7 @@ Every character key (`0..37`) reads its ASCII byte from a single read-only `char
 - Page 1 (`0x42A2CAE9`): `"0123456789abcdefghijklmnopqrstuvwxyz_ \0"`
 - Page 2 (`0x42A2CB10`): `" []_{}!\"#$%&'()*+,-./:;<=>?@\\^`|~\n    \0"`
 
-The `Aa&` button (key ID `0x27`, spanning Row 3 Cols 8–9) loads its label independently from **`0x42A2E795`** (`"Aa&"`) and is handled separately in D-pad navigation, `OK`, and touch hit-testing (`0x40620014`). Because the grid layout (`g_kbd_grid` at `0x0A0350DB10`) maps indices `0..37` linearly across Rows `0..3`, moving `_` to index `29` (Row 2 Col 9) and placing `ZXCVBNM` at indices `30..36` (Row 3 Cols `0..6`) requires zero button geometry or hit-test changes.
+The `Aa&` button (key ID `0x27`, spanning Row 3 Cols 8–9) loads its label independently from **`0x42A2E795`** (`"Aa&"`) and is handled separately in D-pad navigation, `OK`, and touch hit-testing (`0x40620014`). Because the grid layout (`g_kbd_grid` at `0x0A0350DB10`) maps indices `0..37` linearly across Rows `0..3`, placing `1..9, 0` at indices `0..9` (Row 0), moving `_` to index `29` (Row 2 Col 9), and placing `ZXCVBNM` at indices `30..36` (Row 3 Cols `0..6`) requires zero button geometry or hit-test changes.
 
 ## 2. Mode Gating (`g_kbd.mode`)
 
